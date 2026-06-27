@@ -1,0 +1,96 @@
+{
+  "consumer": {
+    "name": "pos-consumer"
+  },
+  "interactions": [
+    {
+      "comments": {
+        "testname": "com.retail.pos.PosOmsConsumerPactTest.getsOrder(MockServer)",
+        "text": [
+
+        ]
+      },
+      "description": "a request for order 123",
+      "key": "a75c70a7",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "order 123 exists"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/orders/123"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "id": 123,
+            "status": "CONFIRMED",
+            "total": 42.0
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.id": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            },
+            "$.status": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.total": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "number"
+                }
+              ]
+            }
+          },
+          "header": {
+            "Content-Type": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "application/json(;.*)?"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.20"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "oms-provider"
+  }
+}
